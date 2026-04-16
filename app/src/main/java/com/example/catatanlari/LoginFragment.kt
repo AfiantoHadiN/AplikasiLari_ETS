@@ -33,7 +33,9 @@ class LoginFragment : Fragment() {
         binding.loginbutton.setOnClickListener {
             val email = binding.etEmail.text.toString()
             val action = LoginFragmentDirections.actionLoginFragmentToBerandaFragment(
-                userEmail = if (email.isNotEmpty()) email else "User"
+                userEmail = if (email.isNotEmpty()) email else "User",
+                userName = "", // Nilai default karena login tidak memasukkan nama lengkap
+                userGender = "" // Nilai default
             )
             findNavController().navigate(action)
         }

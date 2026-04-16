@@ -9,55 +9,54 @@ import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import com.example.catatanlari.databinding.FragmentRegistrasiBinding
 
-data class RegisterUser (
-    val namaLengkap: String,
-    val gender: String,
-    val email: String,
-    val password: String
-)
-
 class RegistrasiFragment : Fragment() {
 
-    private lateinit var fragmentBinding: FragmentRegistrasiBinding
+    private var _binding: FragmentRegistrasiBinding? = null
+    private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        fragmentBinding = FragmentRegistrasiBinding.inflate(
-            inflater,
-            container,
-            false
-        )
-        return fragmentBinding.root
+    ): View {
+        _binding = FragmentRegistrasiBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        fragmentBinding.btnRegister.setOnClickListener {
-            val namaLengkap = fragmentBinding.etName.text.toString()
-            val gender = fragmentBinding.etGender.text.toString()
-            val email = fragmentBinding.etEmailRegister.text.toString()
-            val password = fragmentBinding.etPasswordRegister.text.toString()
+        binding.btnRegister.setOnClickListener {
+            val namaLengkap = binding.etName.text.toString()
+            val gender = binding.etGender.text.toString()
+            val email = binding.etEmailRegister.text.toString()
+            val password = binding.etPasswordRegister.text.toString()
 
             if (namaLengkap.isEmpty() || gender.isEmpty() || email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(requireContext(), "Semua field harus diisi!", Toast.LENGTH_SHORT).show()
             } else {
                 Toast.makeText(requireContext(), "Registrasi berhasil!", Toast.LENGTH_SHORT).show()
                 val action = RegistrasiFragmentDirections.actionRegistrasiFragmentToBerandaFragment(
-                    userEmail = email
+                    userEmail = email,
+                    userName = namaLengkap,
+                    userGender = gender
                 )
                 findNavController().navigate(action)
             }
         }
 
-        fragmentBinding.btnLogin.setOnClickListener {
+        binding.btnLogin.setOnClickListener {
             findNavController().navigate(
                 RegistrasiFragmentDirections.actionRegistrasiFragmentToBerandaFragment(
-                    userEmail = "User"
+                    userEmail = "User",
+                    userName = "User",
+                    userGender = "-"
                 )
             )
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

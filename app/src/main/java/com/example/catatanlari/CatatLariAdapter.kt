@@ -5,8 +5,10 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.catatanlari.databinding.ItemCatatLariBinding
 
-class CatatLariAdapter(private val list: MutableList<catatLari>) :
-    RecyclerView.Adapter<CatatLariAdapter.CatatLariViewHolder>() {
+class CatatLariAdapter(
+    private val list: MutableList<catatLari>,
+    private val onItemClick: (catatLari) -> Unit
+) : RecyclerView.Adapter<CatatLariAdapter.CatatLariViewHolder>() {
 
     class CatatLariViewHolder(val binding: ItemCatatLariBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -19,8 +21,11 @@ class CatatLariAdapter(private val list: MutableList<catatLari>) :
         val item = list[position]
         holder.binding.apply {
             tvItemJadwal.text = "Tanggal: ${item.jadwal}"
-            tvItemJarak.text = "Jarak: ${item.jarak} km"
-            tvItemWaktu.text = "Waktu: ${item.waktu}"
+            tvItemLocation.text = "Tempat: ${item.tempat}"
+            
+            root.setOnClickListener {
+                onItemClick(item)
+            }
         }
     }
 

@@ -6,59 +6,54 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.core.os.bundleOf
+import androidx.fragment.app.setFragmentResult
+import androidx.navigation.fragment.findNavController
 import com.example.catatanlari.databinding.FragmentCatatlariBinding
-
-data class catatLari (
-    val jadwal: String,
-    val jarak: String,
-    val waktu: String
-)
 
 class CatatlariFragment : Fragment() {
 
-    private lateinit var catatlariBinding: FragmentCatatlariBinding
-    private lateinit var adapter: CatatLariAdapter
-    private val dataList = mutableListOf<catatLari>()
+    private var _binding: FragmentCatatlariBinding? = null
+    private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        catatlariBinding = FragmentCatatlariBinding.inflate(inflater, container, false)
-        return catatlariBinding.root
+        _binding = FragmentCatatlariBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Setup RecyclerView
-        adapter = CatatLariAdapter(dataList)
-        catatlariBinding.rvCatatLari.layoutManager = LinearLayoutManager(requireContext())
-        catatlariBinding.rvCatatLari.adapter = adapter
+        binding.btnSimpan.setOnClickListener {
+            val jadwal = binding.etDate.text.toString()
+            val jarak = binding.etDistance.text.toString()
+            val waktu = binding.etTime.text.toString()
+            val tempat = binding.etLocation.text.toString()
 
-        catatlariBinding.btnSimpan.setOnClickListener {
-            val jadwal = catatlariBinding.etDate.text.toString()
-            val jarak = catatlariBinding.etDistance.text.toString()
-            val waktu = catatlariBinding.etTime.text.toString()
-
-            if(jadwal.isEmpty() || jarak.isEmpty() || waktu.isEmpty()) {
+            if(jadwal.isEmpty() || jarak.isEmpty() || waktu.isEmpty() || tempat.isEmpty()) {
                 Toast.makeText(requireContext(), "Semua field harus diisi!", Toast.LENGTH_SHORT).show()
             } else {
-                val inputCatatLari = catatLari(
-                    jadwal = jadwal,
-                    jarak = jarak,
-                    waktu = waktu
-                )
-                adapter.addData(inputCatatLari)
-                
-                // Clear inputs
-                catatlariBinding.etDate.text?.clear()
-                catatlariBinding.etDistance.text?.clear()
-                catatlariBinding.etTime.text?.clear()
+                // Mengirim hasil ke BerandaFragment menggunakan Fragment Result API
+                setFragmentResult("requestKey", bundleOf(
+                    "jadwal" to jadwal,
+                    "jarak" to jarak,
+                    "waktu" to waktu,
+                    "tempat" to tempat
+                ))
                 
                 Toast.makeText(requireContext(), "Data berhasil disimpan!", Toast.LENGTH_SHORT).show()
+                
+                // Kembali ke Beranda
+                findNavController().popBackStack()
             }
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

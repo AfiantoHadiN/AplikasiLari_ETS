@@ -46,13 +46,62 @@
             android:name="userEmail"
             app:argType="string"
             android:defaultValue="User" />
+        <argument
+            android:name="userName"
+            app:argType="string"
+            android:defaultValue="User" />
+        <argument
+            android:name="userGender"
+            app:argType="string"
+            android:defaultValue="-" />
         <action
             android:id="@+id/action_berandaFragment_to_catatlariFragment"
             app:destination="@id/catatlariFragment" />
+        <action
+            android:id="@+id/action_berandaFragment_to_detailCatatLariFragment"
+            app:destination="@id/detailCatatLariFragment" />
+        <action
+            android:id="@+id/action_berandaFragment_to_profilFragment"
+            app:destination="@id/profilFragment" />
     </fragment>
     <fragment
         android:id="@+id/catatlariFragment"
         android:name="com.example.catatanlari.CatatlariFragment"
         android:label="fragment_catatlari"
         tools:layout="@layout/fragment_catatlari" />
+    <fragment
+        android:id="@+id/detailCatatLariFragment"
+        android:name="com.example.catatanlari.DetailCatatLariFragment"
+        android:label="DetailCatatLariFragment" >
+        <argument
+            android:name="jadwal"
+            app:argType="string" />
+        <argument
+            android:name="jarak"
+            app:argType="string" />
+        <argument
+            android:name="waktu"
+            app:argType="string" />
+        <argument
+            android:name="tempat"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/profilFragment"
+        android:name="com.example.catatanlari.ProfilFragment"
+        android:label="fragment_profil"
+        tools:layout="@layout/fragment_profil" >
+        <argument
+            android:name="userEmail"
+            app:argType="string" />
+        <argument
+            android:name="userName"
+            app:argType="string" />
+        <argument
+            android:name="userGender"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_profilFragment_to_welcomeFragment"
+            app:destination="@id/welcomeFragment" />
+    </fragment>
 </navigation>
