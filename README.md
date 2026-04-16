@@ -17,6 +17,7 @@ Referensi Gambar :  - https://github.com/worldsat/project205/blob/main/drawable-
                     - https://citymagazine.b-cdn.net/wp-content/uploads/2024/06/Trail_collection_men-1-1-jpg-e1717825403772.webp
                     - https://www.freepik.com/premium-ai-image/person-walking-mountain-with-trail-running-shoe-it_45111248.htm
                     - https://github.com/worldsat/project39
+
 Fitur-fitur yang tersedia :
 1. Login pengguna (pengguna HARUS melakukan registrasi terlebih dahulu untuk bisa ke dashboard)
 2. Registrasi pengguna (pengguna bisa menyimpan data diri mereka terlebih dahulu untuk bisa login)
